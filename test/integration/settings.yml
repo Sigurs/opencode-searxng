@@ -1,0 +1,13 @@
+# SearXNG settings for `make integration` only: JSON enabled, limiter off.
+use_default_settings: true
+server:
+  # Throwaway value for a local test container; SearXNG refuses to start without one.
+  secret_key: "integration-test-not-a-secret"
+  limiter: false
+  image_proxy: false
+search:
+  formats:
+    - html
+    - json
+valkey:
+  url: false
