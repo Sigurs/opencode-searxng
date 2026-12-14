@@ -1,6 +1,6 @@
 {
   "name": "@sigurs/opencode-searxng",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "opencode web search provider backed by a self-hosted SearXNG instance",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/sigurs/opencode-searxng.git" },
