@@ -28,5 +28,5 @@
 - **New files:** `.github/workflows/publish.yml`.
 - **Changed files:** `package.json` (`repository` field only), `README.md` (Releasing section).
 - **Dependencies:** no change to the package's runtime or dev dependencies. CI adds two GitHub Actions and a pinned Node.js version, listed with versions, SHAs and CVE notes in design.md. They need the user's confirmation before they are added.
-- **External systems:** a GitHub repository at github.com/sigurs/opencode-searxng (SHA-256, public preview) and a trusted publisher entry on npmjs.com. Both are set up once by the user.
+- **External systems:** a GitHub repository at github.com/Sigurs/opencode-searxng (SHA-256, public preview) and a trusted publisher entry on npmjs.com. Both are set up once by the user.
 - **Out of scope:** CI on push or pull request, the integration test in CI, building or bundling, changelog or GitHub Release generation.

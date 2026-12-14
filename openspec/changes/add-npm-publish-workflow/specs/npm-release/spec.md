@@ -10,7 +10,7 @@ Defines how a version of `@sigurs/opencode-searxng` gets published to npm: only 
 The repository SHALL publish the package to npm only when a tag matching `v*` is pushed. Pushes of branches and pull requests SHALL NOT publish.
 
 #### Scenario: Version tag pushed
-- **WHEN** a tag `v0.1.1` is pushed to github.com/sigurs/opencode-searxng
+- **WHEN** a tag `v0.1.1` is pushed to github.com/Sigurs/opencode-searxng
 - **THEN** the release workflow starts for the tagged commit
 
 #### Scenario: Branch push does not release
@@ -45,7 +45,7 @@ The release SHALL install dependencies from the lockfile with install scripts di
 The release SHALL authenticate to npm with npm trusted publishing (a short-lived GitHub OIDC token). The repository SHALL NOT store an npm access token as a secret or in any file.
 
 #### Scenario: Publish through trusted publishing
-- **GIVEN** a trusted publisher on npmjs.com for repository `sigurs/opencode-searxng` and workflow file `publish.yml`
+- **GIVEN** a trusted publisher on npmjs.com for repository `Sigurs/opencode-searxng` and workflow file `publish.yml`
 - **WHEN** the checks pass for tag `v0.1.1`
 - **THEN** version `0.1.1` is published as a public package without any npm token configured in the repository
 
@@ -58,7 +58,7 @@ Each version published by the release SHALL carry an npm provenance attestation 
 
 #### Scenario: Provenance is visible
 - **WHEN** a version has been published by the release
-- **THEN** its npm registry metadata includes a provenance attestation naming github.com/sigurs/opencode-searxng and the tagged commit
+- **THEN** its npm registry metadata includes a provenance attestation naming github.com/Sigurs/opencode-searxng and the tagged commit
 
 ### Requirement: Release runs with least privilege
 The release SHALL grant the workflow read-only repository access by default and SHALL grant OIDC token issuance only to the publish step's job. Every third-party action SHALL be referenced by full commit SHA.

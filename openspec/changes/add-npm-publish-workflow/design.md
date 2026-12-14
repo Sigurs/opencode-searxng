@@ -11,7 +11,7 @@
   - `scan`: Trivy `fs` with `.trivyignore`, then Trivy `image` on the dev image, both `--severity HIGH,CRITICAL --exit-code 1`
 
   The dev image is `oven/bun:1.4.5-alpine` and Trivy is `0.77.0`, both pinned by digest. `make integration` needs a SearXNG container and stays local.
-- The repository uses the SHA-256 object format, so commit IDs are 64 hex characters. It will be hosted at github.com/sigurs/opencode-searxng. GitHub has offered SHA-256 repositories as a public preview since 2026-12-03. The format is chosen when the repository is created and cannot be changed afterwards [1].
+- The repository uses the SHA-256 object format, so commit IDs are 64 hex characters. It will be hosted at github.com/Sigurs/opencode-searxng. GitHub has offered SHA-256 repositories as a public preview since 2026-12-03. The format is chosen when the repository is created and cannot be changed afterwards [1].
 - `package.json` is at version `0.1.0`, has never been published, and sets `"repository": "github:sigurs/opencode-searxng"`.
 
 ## Goals / Non-Goals
@@ -79,8 +79,9 @@ publish:
 - `runs-on: ubuntu-24.04`, not `ubuntu-latest`, so a runner image switch doesn't change the toolchain unannounced.
 
 ### 5. `repository` in `package.json` uses the explicit URL form
-Change `"repository": "github:sigurs/opencode-searxng"` to `{ "type": "git", "url": "git+https://github.com/sigurs/opencode-searxng.git" }`. Trusted publishing requires `repository.url` to "exactly match" the GitHub repository [2], and provenance verification compares it with the repository in the signing certificate [3].
+Change `"repository": "github:sigurs/opencode-searxng"` to `{ "type": "git", "url": "git+https://github.com/Sigurs/opencode-searxng.git" }`. Trusted publishing requires `repository.url` to "exactly match" the GitHub repository [2], and provenance verification compares it with the repository in the signing certificate [3].
 - npm probably normalizes the shorthand to the same URL. But a mismatch only shows up as a rejected publish, so the explicit form removes that doubt for one changed line.
+- The owner must be spelled `Sigurs`, as GitHub reports it. The match is case-sensitive: the first CI publish of `0.1.1` was rejected with E422 because `repository.url` said `sigurs` and the provenance said `https://github.com/Sigurs/opencode-searxng`. Nothing was published.
 
 ### 6. The first version is published by hand
 Trusted publishing cannot create a package. The trusted publisher is configured in the settings of a package that already exists, and `npm trust` states "The package you're configuring must already exist on the npm registry" [4]. npm's staged publishing can create packages from automation, but only with a local session or a granular access token, and the first version then waits for a maintainer to promote it [10]. Either way, the first version needs a human with npm credentials.
@@ -124,7 +125,7 @@ Already confirmed and reused unchanged through the Makefile: `oven/bun:1.4.5-alp
 1. The user creates the GitHub repository as SHA-256, adds it as `origin` and pushes `master`. Create it in the web UI or through the REST API: `gh repo create` has no SHA-256 option [1][13].
 2. Tag `v0.1.0` on `45b1160…` and publish `0.1.0` by hand (Decision 6).
 3. Apply this change, commit and push. No tag means no workflow run.
-4. When `0.1.1` is ready, configure the trusted publisher (repository `sigurs/opencode-searxng`, workflow `publish.yml`, no environment), bump the version, tag `v0.1.1` and push the tag.
+4. When `0.1.1` is ready, configure the trusted publisher (repository `Sigurs/opencode-searxng`, workflow `publish.yml`, no environment), bump the version, tag `v0.1.1` and push the tag.
 5. Optional hardening once the CI publish works: in the package settings on npmjs.com, require 2FA and disallow tokens, so only the trusted publisher can publish [2].
 
 **Rollback:** delete `.github/workflows/publish.yml` and remove the trusted publisher on npmjs.com. Published versions stay; deprecate them with `npm deprecate` if needed.
