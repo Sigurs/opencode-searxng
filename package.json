@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "opencode web search provider backed by a self-hosted SearXNG instance",
   "license": "MIT",
-  "repository": "github:sigurs/opencode-searxng",
+  "repository": { "type": "git", "url": "git+https://github.com/sigurs/opencode-searxng.git" },
   "keywords": ["opencode", "opencode-plugin", "searxng", "websearch"],
   "type": "module",
   "exports": {

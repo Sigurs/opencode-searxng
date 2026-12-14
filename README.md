@@ -105,6 +105,17 @@ make integration # starts a pinned SearXNG container and runs one real search
 make scan        # Trivy scan of the source, dependencies and dev image
 ```
 
+## Releasing
+
+Bump `version` in `package.json`, commit, then push a tag that matches it:
+
+```sh
+git tag v<version>
+git push origin v<version>
+```
+
+The tag starts `.github/workflows/publish.yml`, which runs the checks above (except `make integration`) and publishes to npm with provenance.
+
 ## License
 
 MIT
